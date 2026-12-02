@@ -1,80 +1,76 @@
-# Implementation of Opening and Closing
-
+# Exp-11- Record-IMPLEMENTATION OF HUFFMAN CODING
 ## Aim
-
-To implement morphological opening and closing operations on an image using Python and OpenCV.
+To implement Huffman coding to compress the data using Python.
 
 ## Software Required
-
 1. Anaconda - Python 3.7
-2. OpenCV
-3. NumPy
-4. Matplotlib
 
 ## Algorithm:
-
 ### Step1:
-Import the required Python libraries such as OpenCV, NumPy and Matplotlib.
+Get the input string.
+
 
 ### Step2:
-Create a blank image of size 500 × 500 using NumPy.
+Create tree nodes.
 
 ### Step3:
-Add the text "Balaji Arambakam" to the image using the `cv2.putText()` function.
+Main function to implement huffman coding.
 
 ### Step4:
-Create a 3 × 3 structuring element (kernel) using `np.ones()`.
+calculate frequency of occurence.
 
 ### Step5:
-Apply the Opening operation using `cv2.morphologyEx()` with `cv2.MORPH_OPEN`. Opening performs erosion followed by dilation.
+print the characters and its huffmancode.
 
-### Step6:
-Apply the Closing operation using `cv2.morphologyEx()` with `cv2.MORPH_CLOSE`. Closing performs dilation followed by erosion.
-
-### Step7:
-Display the original image, opening operation and closing operation using Matplotlib.
-
+ 
 ## Program:
 
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-
-image = np.zeros((500, 500, 3), dtype=np.uint8)
-
-font = cv2.FONT_HERSHEY_SIMPLEX
-cv2.putText(image, 'Balaji Arambakam', (100, 250), font, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-kernel = np.ones((3, 3), np.uint8)
-
-plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-plt.title("Input Image with Text")
-plt.axis('off')
-
-opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
-
-plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))
-plt.title("Opening Operation")
-plt.axis('off')
-
-closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
-
-plt.figure(figsize=(6, 6))
-plt.imshow(cv2.cvtColor(closed_image, cv2.COLOR_BGR2RGB))
-plt.title("Closing Operation")
-plt.axis("off")
-plt.show()
 ```
+python
+input_string = "Balaji"
 
+frequency = {}
+for char in input_string:
+    if char in frequency:
+        frequency[char] += 1
+    else:
+        frequency[char] = 1
+
+nodes = [[char, freq] for char, freq in frequency.items()]
+
+while len(nodes) > 1:
+    nodes = sorted(nodes, key=lambda x: x[1])
+
+    left = nodes.pop(0)
+    right = nodes.pop(0)
+
+    new_node = [[left, right], left[1] + right[1]]
+    nodes.append(new_node)
+
+huffman_tree = nodes[0]
+
+huffman_codes = {}
+
+def generate_codes(tree, code=""):
+    if isinstance(tree[0], str):
+        huffman_codes[tree[0]] = code if code else "0"
+    else:
+        generate_codes(tree[0][0], code + "0")
+        generate_codes(tree[0][1], code + "1")
+
+generate_codes(huffman_tree)
+
+print("Character | Huffman Code")
+print("-------------------------")
+for char, code in huffman_codes.items():
+    print(f"    {char}    |    {code}")
+```
 ## Output:
+<img width="307" height="165" alt="image" src="https://github.com/user-attachments/assets/4fa28a8e-4c5b-49b3-a55c-61972e8d8895" />
 
-### Input Image with Text
 
-### Opening Operation
 
-### Closing Operation
+
 
 ## Result
-
-Thus, the morphological opening and closing operations were successfully implemented on an image using Python programming and OpenCV.
+Thus the huffman coding was implemented to compress the data using python programming.
